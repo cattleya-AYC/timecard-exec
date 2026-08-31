@@ -1,113 +1,72 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>カトレア｜経営者専用・閲覧専用</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--bg:#0d0905;--panel:#181008;--panel2:#211608;--line:#3d2c14;--gold:#c9952a;--ink:#f0e6d0;--muted:#8a7050;--green:#4aaa5a;--red:#c95a5a;--blue:#5a8aca}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;min-height:100vh}
-.wrap{max-width:1100px;margin:auto;padding:16px 14px 40px}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 2px 16px}.title{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--gold);font-weight:900;font-size:24px;letter-spacing:.08em}.sub{color:var(--muted);font-size:12px;margin-top:5px}.readonly{white-space:nowrap;border:1px solid #2a6a3a;background:#142016;color:#76c78a;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:900}.notice{background:#17120c;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:#cbb893;font-size:12px;line-height:1.65;margin-bottom:12px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;position:sticky;top:0;background:rgba(13,9,5,.96);padding:8px 0;z-index:10}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;padding:11px 8px;font-weight:800;cursor:pointer}.tab.active{border-color:var(--gold);color:var(--gold);background:#211708}.toolbar{display:flex;gap:8px;align-items:center;margin:10px 0 14px}.toolbar input,.toolbar select{flex:1;min-width:0;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}.btn{background:var(--gold);color:#0d0905;border:none;border-radius:9px;padding:10px 14px;font-size:14px;font-weight:900;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.label{color:var(--muted);font-size:11px;margin-bottom:5px}.value{color:var(--gold);font-family:Georgia,"Yu Mincho",serif;font-size:26px;font-weight:900}.small{font-size:13px;color:#c7b89c;margin-top:4px}.section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.section h2{font-size:15px;color:var(--gold);margin:0 0 10px}.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #3d2c1444;font-size:13px}.row:last-child{border-bottom:none}.rv{font-weight:800}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:8px 6px;border-bottom:1px solid #3d2c1444;text-align:right;white-space:nowrap}.table th{color:var(--muted);font-weight:700}.table th:first-child,.table td:first-child{text-align:left}.loading,.empty,.error{text-align:center;padding:34px 8px;color:var(--muted)}.error{color:var(--red)}.good{color:var(--green)}.bad{color:var(--red)}.screen{display:none}.screen.active{display:block}.live-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.live-link{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px}.live-link b{display:block;color:var(--gold);margin-bottom:4px}.live-link span{color:var(--muted);font-size:11px}.foot{text-align:center;color:#5f5140;font-size:10px;margin-top:24px}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:1fr 1fr}.live-links{grid-template-columns:1fr}.value{font-size:23px}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>カトレア｜経営者専用</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/Cattleya.PNG?v=1">
+  <link rel="icon" type="image/png" href="/Cattleya.PNG?v=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="カトレア経営者">
+  <style>
+    :root{--ink:#25221e;--muted:#6c655d;--paper:#fbfaf7;--line:#ded8cf;--gold:#9a7a31;--gold2:#d7bd7c;--shadow:0 10px 28px rgba(43,35,24,.10)}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f5f0e7,#fcfbf8);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+    .wrap{max-width:920px;margin:auto;padding:28px 18px 44px}.head{border-left:5px solid var(--gold);padding:3px 0 3px 14px;margin:4px 0 24px}.head h1{margin:0;font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:26px;letter-spacing:.05em}.head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .notice{background:#fff8e8;border:1px solid #ead8a7;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:14px;line-height:1.6}.notice b{color:#765d19}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{position:relative;display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:18px;padding:22px 18px 19px;min-height:198px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}.card:active{transform:scale(.985)}.warning{border-color:#d7b66b;background:#fffdf7}.warning h2{color:#7a5810}.warning p b{color:#a33b2e}.practice{border-color:#b9d4c2;background:#fbfffc}.practice h2{color:#2e6c46}.disabled{cursor:default;opacity:.92}.disabled:after{content:"設定待ち";font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:11px;letter-spacing:.06em;bottom:17px;color:#8a8377}.disabled:active{transform:none}.realtime{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:5px;border:1px solid #d5b26b;background:#fffaf0;border-radius:999px;padding:5px 8px;font-size:10px;letter-spacing:.06em;color:#8a6416;font-weight:800;z-index:1}.realtime i{display:block;width:7px;height:7px;border-radius:50%;background:#d44f3d;animation:liveBlink 1.15s ease-in-out infinite}@keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(212,79,61,.45)}50%{opacity:.35;box-shadow:0 0 0 5px rgba(212,79,61,0)}}.card:after{content:"›";position:absolute;right:15px;bottom:10px;font-family:Georgia,serif;font-size:30px;color:var(--gold)}.icon{font-size:34px;line-height:1;margin-bottom:17px}.tag{font-size:11px;letter-spacing:.09em;color:var(--gold);font-weight:700}.card h2{font-size:20px;margin:6px 0 9px}.card p{font-size:13px;line-height:1.65;color:var(--muted);margin:0;padding-right:12px}.section{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin:30px 0 10px}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px}.subcard h3{font-size:15px;margin:0 0 7px}.subcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.footer{text-align:center;color:#92897c;font-size:11px;margin-top:28px}
+    .guide-toggle{width:100%;border:1px solid #c9af73;background:#fffdf8;border-radius:14px;padding:15px 18px;text-align:left;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 5px 16px rgba(43,35,24,.06);margin-bottom:16px}.guide-toggle span{float:right;color:var(--gold);font-size:20px;line-height:.8}.guide{display:none;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:20px 18px 18px;margin:-4px 0 18px;box-shadow:var(--shadow)}.guide.open{display:block}.guide h2{font-size:19px;margin:0 0 8px}.guide .lead{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 16px}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}.flow-step{border:1px solid #e4ddd2;border-radius:13px;background:#fff;padding:14px 12px}.flow-step .flow-icon{font-size:28px;line-height:1;margin-bottom:8px}.flow-step h3{margin:0 0 6px;font-size:15px}.flow-step p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.arrow{align-self:center;color:var(--gold);font-size:26px}.guide-note{margin-top:13px;background:#fff8e8;border:1px solid #ead8a7;border-radius:12px;padding:11px 12px;font-size:12px;line-height:1.65;color:#66542b}.guide-note b{color:#755a13}
+    @media(max-width:680px){.flow{grid-template-columns:1fr;gap:8px}.arrow{transform:rotate(90deg);justify-self:center}.guide{padding:16px 14px}.guide-toggle{padding:14px 15px}}
+    @media(max-width:680px){.wrap{padding:18px 14px 32px}.head h1{font-size:23px}.grid{grid-template-columns:1fr}.card{min-height:150px;padding:18px}.icon{margin-bottom:10px}.subgrid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="head">
-    <div><div class="title">カトレア　経営者専用</div><div class="sub">売上・営業状況・分析を確認する閲覧専用ダッシュボード</div></div>
-    <div class="readonly">🔒 閲覧専用</div>
-  </header>
-  <div class="notice"><b>この画面からデータの登録・修正・削除は行いません。</b> 画面内のSupabase処理は参照（SELECT）のみに限定しています。日付や月の選択は「表示条件」の変更で、データ自体は変更しません。</div>
-
-  <nav class="tabs">
-    <button class="tab active" data-tab="today">今日・日計</button>
-    <button class="tab" data-tab="monthly">月次</button>
-    <button class="tab" data-tab="insights">分析</button>
-    <button class="tab" data-tab="cash">現金履歴</button>
-  </nav>
-
-  <section id="screen-today" class="screen active">
-    <div class="toolbar"><input type="date" id="dayPicker"><button class="btn" onclick="loadToday()">表示</button></div>
-    <div id="todayContent"><div class="loading">読み込み中...</div></div>
+ <main class="wrap">
+  <header class="head"><h1>カトレア　経営者専用</h1><p>日々の運営状況を確認する管理ページ</p></header>
+  <div class="notice"><b>毎日の確認順：</b>① 退勤打刻　→　② テーブルの滞留・会計状況　→　③ 厨房の未提供注文<br><b>月末：</b>月集計・銀行入金額を確認。<br><b>詳細確認：</b>安全な閲覧専用版です。売上・注文データを確認できますが、調整・保存操作はできません。<br><b>現金確認アプリ：</b>入力しても保存・送信されません。自由に入力して、現金合計や差額を確認できます。<br><b>シフト確認：</b>閲覧専用です。決定したシフトを確認できます。<br><b>注文練習アプリ：</b>データは保存されないため、自由に操作・入力できます。</div>
+  <button class="guide-toggle" id="guideToggle" type="button" aria-expanded="false" aria-controls="systemGuide">このページの仕組みを読む <span id="guideMark">＋</span></button>
+  <section class="guide" id="systemGuide" aria-hidden="true">
+   <h2>注文から会計までの流れ</h2>
+   <p class="lead">カトレアのシステムは、注文・厨房・レジがテーブル番号でつながっています。基本はこの3つだけです。</p>
+   <div class="flow">
+    <div class="flow-step"><div class="flow-icon">📱</div><h3>① 注文アプリ</h3><p>ホールがテーブル番号を選び、注文を入力して送信します。</p></div>
+    <div class="arrow">→</div>
+    <div class="flow-step"><div class="flow-icon">🍳</div><h3>② 厨房画面</h3><p>送信した注文が厨房に届きます。提供すると、その注文は画面から消えます。</p></div>
+    <div class="arrow">→</div>
+    <div class="flow-step"><div class="flow-icon">🧾</div><h3>③ レジ・会計</h3><p>テーブル番号を押すと、そのテーブルの注文内容と会計金額が表示されます。</p></div>
+   </div>
+   <div class="guide-note"><b>練習すると分かりやすいです。</b><br>注文の入力は「注文練習アプリ」で自由に試せます。送信しても実際の店のデータには保存されません。<br><br><b>厨房モニターとテーブル状況は、現在の店内データです。</b><br>実際に注文が入るたび画面が変わります。厨房モニターでは、未提供の注文が残っていないか確認できます。テーブル状況では、現在の来客・使用中テーブル・会計前の状況を確認できます。</div>
   </section>
-
-  <section id="screen-monthly" class="screen">
-    <div class="toolbar"><select id="yearPicker"></select><select id="monthPicker"></select><button class="btn" onclick="loadMonthly()">表示</button></div>
-    <div id="monthlyContent"><div class="loading">読み込み中...</div></div>
+  <section class="grid">
+   <a class="card" href="https://timecard-exec.vercel.app/"><div class="icon">🕘</div><div class="tag">ATTENDANCE</div><h2>退勤確認</h2><p>スタッフの出退勤状況、勤務時間、給与データを確認します。</p></a>
+   <a class="card" href="https://timecard-payroll.vercel.app/"><div class="icon">💰</div><div class="tag">PAYROLL</div><h2>給与確認</h2><p>スタッフごとの給与計算・勤務時間・支給額を確認します。</p></a>
+   <a class="card" href="https://timecard-exec.vercel.app/tables.html"><div class="realtime"><i></i>リアルタイム</div><div class="icon">▦</div><div class="tag">TABLE STATUS</div><h2>テーブル状況</h2><p>着席中・空席・会計前のテーブル状況を確認します。</p></a>
+   <a class="card" href="https://cattleya-order.vercel.app/kitchen.html"><div class="realtime"><i></i>リアルタイム</div><div class="icon">🍳</div><div class="tag">KITCHEN</div><h2>厨房モニター</h2><p>未提供の注文、提供待ちの状況を確認します。</p></a>
+   <a class="card" href="https://cattleya-order.vercel.app/Monthly.html"><div class="icon">▤</div><div class="tag">MONTHLY REPORT</div><h2>月集計・銀行入金額</h2><p>月ごとの売上集計と、銀行への入金額を確認します。</p></a>
+   <a class="card warning" href="https://cattleya-purchase.vercel.app/viewer.html"><div class="icon">🏛</div><div class="tag">EXPENSE VIEWER</div><h2>帳場ビューアー</h2><p><b>閲覧専用です。</b><br>仕入れ・人件費・経費のカテゴリ別集計と明細を確認できます。入力・保存操作はできません。</p></a>
+   <a class="card warning" href="https://timecard-exec.vercel.app/Analytics_view.html"><div class="icon">⌁</div><div class="tag">DETAIL ANALYTICS</div><h2>詳細確認</h2><p><b>安全な閲覧専用版です。</b><br>売上・注文データを確認できます。調整・保存操作はできません。</p></a>
+   <a class="card" href="https://timecard-exec.vercel.app/food_sales.html"><div class="icon">🍰</div><div class="tag">SWEETS &amp; FOOD</div><h2>スイーツ・フード売上</h2><p>日別・メニュー別のスイーツ・フード売上を確認します。グラフと表で月別に閲覧できます。</p></a>
+   <a class="card warning" href="https://timecard-exec.vercel.app/Cash_view.html"><div class="icon">💴</div><div class="tag">CASH CHECK</div><h2>現金確認アプリ</h2><p><b>入力しても保存・送信されません。</b><br>自由に入力して、現金合計や差額を確認できます。記録履歴は閲覧のみです。</p></a>
+   <a class="card practice" href="https://cattleya-order.vercel.app/practice.html"><div class="icon">✎</div><div class="tag">ORDER PRACTICE</div><h2>注文練習アプリ</h2><p>データは保存されません。自由に打ち込み、送信して練習してください。</p></a>
+   <a class="card warning" href="https://timecard-owner.vercel.app/staff.html"><div class="icon">▤</div><div class="tag">SHIFT VIEW</div><h2>決定シフト確認</h2><p><b>閲覧専用です。</b><br>スタッフ全員の決定シフトを確認できます。入力・保存操作はできません。</p></a>
+   <a class="card" href="https://cattleya-recruit.vercel.app/" target="_blank" rel="noopener"><div class="icon">✿</div><div class="tag">OFFICIAL SITE</div><h2>カトレア紹介・求人</h2><p>店舗紹介ページ、Googleマップ、電話・メール、および厨房・ホールの求人ページを開きます。</p></a>
   </section>
-
-  <section id="screen-insights" class="screen">
-    <div class="toolbar"><input type="date" id="insightDate"><button class="btn" onclick="loadInsights()">表示</button></div>
-    <div id="insightsContent"><div class="loading">読み込み中...</div></div>
+  <div class="section">確認の目安</div>
+  <section class="subgrid">
+   <div class="subcard"><h3>営業中</h3><p>テーブルの長時間滞在、厨房の未提供注文が残っていないかを確認。</p></div>
+   <div class="subcard"><h3>閉店後</h3><p>全員の退勤打刻、厨房注文の完了、テーブルの会計漏れを確認。</p></div>
   </section>
-
-  <section id="screen-cash" class="screen">
-    <div id="cashContent"><div class="loading">読み込み中...</div></div>
-  </section>
-
-  <div class="live-links">
-    <a class="live-link" href="https://timecard-exec.vercel.app/tables.html"><b>▦ テーブル状況</b><span>店内の着席状況を確認</span></a>
-    <a class="live-link" href="https://cattleya-order.vercel.app/kitchen.html"><b>🍳 厨房モニター</b><span>未提供注文・提供待ちを確認</span></a>
-    <a class="live-link" href="https://cattleya-purchase.vercel.app/viewer.html"><b>🏛 帳場ビューアー</b><span>仕入れ・人件費・経費を確認</span></a>
-  </div>
-  <div class="foot">Lounge Cattleya Management Dashboard / READ ONLY</div>
-</main>
+  <div class="footer">Lounge Cattleya　Management Dashboard</div>
+ </main>
 <script>
-const SUPABASE_URL = "https://zxdgiszrsmumjjxmvszb.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp4ZGdpc3pyc211bWpqeG12c3piIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2ODM2MTksImV4cCI6MjA5NTI1OTYxOX0.vNndS7JEzIUsa007EPO2zRoYhUr-z01LM32BKIhMSz4";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const yen = n => '¥' + Number(n||0).toLocaleString();
-const pad2 = n => String(n).padStart(2,'0');
-function todayJst(){return new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10)}
-function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
-
-const today = todayJst();
-document.getElementById('dayPicker').value=today;document.getElementById('insightDate').value=today;
-const now = new Date(); const ySel=document.getElementById('yearPicker'),mSel=document.getElementById('monthPicker');
-for(let y=now.getFullYear()-2;y<=now.getFullYear()+1;y++){ySel.insertAdjacentHTML('beforeend',`<option value="${y}" ${y===now.getFullYear()?'selected':''}>${y}年</option>`)}
-for(let m=1;m<=12;m++){mSel.insertAdjacentHTML('beforeend',`<option value="${pad2(m)}" ${m===now.getMonth()+1?'selected':''}>${m}月</option>`)}
-
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('screen-'+b.dataset.tab).classList.add('active');if(b.dataset.tab==='today')loadToday();if(b.dataset.tab==='monthly')loadMonthly();if(b.dataset.tab==='insights')loadInsights();if(b.dataset.tab==='cash')loadCash();}));
-
-async function loadToday(){
- const el=document.getElementById('todayContent');el.innerHTML='<div class="loading">読み込み中...</div>';const d=document.getElementById('dayPicker').value;
- const [{data:sales,error:e1},{data:items,error:e2}]=await Promise.all([
-   sb.from('sales').select('id,sale_date,sale_time,table_no,amount,pay_method,people_count').eq('sale_date',d).order('sale_time',{ascending:true}),
-   sb.from('order_items').select('item_name,qty,sale_date').eq('sale_date',d)
- ]);
- if(e1){el.innerHTML='<div class="error">'+esc(e1.message)+'</div>';return} const s=sales||[],it=items||[];
- const total=s.reduce((a,x)=>a+(x.amount||0),0), cash=s.filter(x=>x.pay_method==='現金').reduce((a,x)=>a+(x.amount||0),0), pay=s.filter(x=>x.pay_method==='ペイキャス').reduce((a,x)=>a+(x.amount||0),0), people=s.reduce((a,x)=>a+(x.people_count||0),0);
- const morning=it.filter(x=>(x.item_name||'').startsWith('モーニング（')).reduce((a,x)=>a+(x.qty||1),0);
- let rows=s.map(x=>`<tr><td>${esc(x.sale_time||'-')}</td><td>${esc(x.table_no||'-')}</td><td>${esc(x.pay_method||'-')}</td><td>${x.people_count||0}名</td><td>${yen(x.amount)}</td></tr>`).join('');
- el.innerHTML=`<div class="grid"><div class="card"><div class="label">総売上</div><div class="value">${yen(total)}</div></div><div class="card"><div class="label">現金</div><div class="value">${yen(cash)}</div></div><div class="card"><div class="label">ペイキャス</div><div class="value">${yen(pay)}</div></div><div class="card"><div class="label">来客</div><div class="value">${people}名</div><div class="small">${s.length}組</div></div></div><div class="section"><h2>本日の確認</h2><div class="row"><span>モーニング数</span><span class="rv">${morning}</span></div><div class="row"><span>平均客単価</span><span class="rv">${people?yen(Math.round(total/people)):'—'}</span></div></div><div class="section"><h2>取引履歴</h2><div class="table-wrap"><table class="table"><thead><tr><th>時刻</th><th>テーブル</th><th>決済</th><th>人数</th><th>金額</th></tr></thead><tbody>${rows||'<tr><td colspan="5">データなし</td></tr>'}</tbody></table></div></div>`;
-}
-
-async function loadMonthly(){
- const el=document.getElementById('monthlyContent');el.innerHTML='<div class="loading">読み込み中...</div>';const y=ySel.value,m=mSel.value,start=`${y}-${m}-01`,last=new Date(+y,+m,0).getDate(),end=`${y}-${m}-${pad2(last)}`;
- const {data,error}=await sb.from('sales').select('sale_date,sale_time,amount,pay_method,people_count').gte('sale_date',start).lte('sale_date',end).order('sale_date',{ascending:true});
- if(error){el.innerHTML='<div class="error">'+esc(error.message)+'</div>';return} const s=data||[];const total=s.reduce((a,x)=>a+(x.amount||0),0),cash=s.filter(x=>x.pay_method==='現金').reduce((a,x)=>a+(x.amount||0),0),pay=s.filter(x=>x.pay_method==='ペイキャス').reduce((a,x)=>a+(x.amount||0),0),people=s.reduce((a,x)=>a+(x.people_count||0),0);
- const by={};s.forEach(x=>{const d=x.sale_date;if(!by[d])by[d]={total:0,cash:0,pay:0,people:0,count:0};by[d].total+=x.amount||0;by[d].people+=x.people_count||0;by[d].count++;if(x.pay_method==='現金')by[d].cash+=x.amount||0;else if(x.pay_method==='ペイキャス')by[d].pay+=x.amount||0});
- const rows=Object.entries(by).sort().map(([d,v])=>`<tr><td>${+d.slice(-2)}日</td><td>${yen(v.total)}</td><td>${yen(v.cash)}</td><td>${yen(v.pay)}</td><td>${v.people}名</td></tr>`).join('');
- el.innerHTML=`<div class="grid"><div class="card"><div class="label">月間売上</div><div class="value">${yen(total)}</div></div><div class="card"><div class="label">現金</div><div class="value">${yen(cash)}</div></div><div class="card"><div class="label">ペイキャス</div><div class="value">${yen(pay)}</div></div><div class="card"><div class="label">来客</div><div class="value">${people}名</div><div class="small">${s.length}組</div></div></div><div class="section"><h2>${y}年${+m}月 日別売上</h2><div class="table-wrap"><table class="table"><thead><tr><th>日</th><th>総売上</th><th>現金</th><th>ペイキャス</th><th>人数</th></tr></thead><tbody>${rows||'<tr><td colspan="5">データなし</td></tr>'}</tbody></table></div></div>`;
-}
-
-async function loadInsights(){
- const el=document.getElementById('insightsContent');el.innerHTML='<div class="loading">読み込み中...</div>';const d=document.getElementById('insightDate').value;const dt=new Date(d+'T00:00:00Z'),wd=dt.getUTCDay();const dates=[];for(let i=1;i<=8;i++){const x=new Date(dt);x.setUTCDate(x.getUTCDate()-7*i);dates.push(x.toISOString().slice(0,10))}
- const [{data:cur,error:e1},{data:past,error:e2}]=await Promise.all([sb.from('sales').select('amount,sale_time,people_count').eq('sale_date',d),sb.from('sales').select('amount,sale_date,people_count').in('sale_date',dates)]);if(e1||e2){el.innerHTML='<div class="error">'+esc((e1||e2).message)+'</div>';return}
- const c=cur||[],p=past||[];const total=c.reduce((a,x)=>a+(x.amount||0),0),people=c.reduce((a,x)=>a+(x.people_count||0),0);const daily={};p.forEach(x=>{if(!daily[x.sale_date])daily[x.sale_date]={total:0,people:0};daily[x.sale_date].total+=x.amount||0;daily[x.sale_date].people+=x.people_count||0});const vals=Object.values(daily),avg=vals.length?Math.round(vals.reduce((a,x)=>a+x.total,0)/vals.length):0,avgPeople=vals.length?Math.round(vals.reduce((a,x)=>a+x.people,0)/vals.length):0;const diff=total-avg,pct=avg?Math.round(diff/avg*100):0;
- const byHour={};c.forEach(x=>{const h=(x.sale_time||'--').slice(0,2);if(!byHour[h])byHour[h]=0;byHour[h]+=x.amount||0});const hrows=Object.entries(byHour).sort().map(([h,v])=>`<div class="row"><span>${h}:00台</span><span class="rv">${yen(v)}</span></div>`).join('');
- el.innerHTML=`<div class="grid"><div class="card"><div class="label">選択日の売上</div><div class="value">${yen(total)}</div></div><div class="card"><div class="label">直近8週 同曜日平均</div><div class="value">${yen(avg)}</div></div><div class="card"><div class="label">平均との差</div><div class="value ${diff>=0?'good':'bad'}">${diff>=0?'+':''}${yen(diff)}</div><div class="small">${pct>=0?'+':''}${pct}%</div></div><div class="card"><div class="label">来客人数</div><div class="value">${people}名</div><div class="small">同曜日平均 ${avgPeople}名</div></div></div><div class="section"><h2>時間帯別売上</h2>${hrows||'<div class="empty">データなし</div>'}</div>`;
-}
-
-async function loadCash(){
- const el=document.getElementById('cashContent');el.innerHTML='<div class="loading">読み込み中...</div>';const [{data:a,error:e1},{data:b,error:e2}]=await Promise.all([sb.from('cash_counts').select('counted_at,count_date,count_time,staff,total_amount,diff_amount').order('counted_at',{ascending:false}).limit(40),sb.from('cashcheck_logs').select('checked_at,staff,diff').order('checked_at',{ascending:false}).limit(40)]);if(e1&&e2){el.innerHTML='<div class="error">現金確認履歴を読み込めません</div>';return}
- const rows1=(a||[]).map(r=>({at:r.counted_at,date:r.count_date,time:r.count_time,staff:r.staff,total:r.total_amount,diff:r.diff_amount}));const keys=new Set(rows1.map(r=>r.at));const rows2=(b||[]).filter(r=>!keys.has(r.checked_at)).map(r=>{const j=new Date(r.checked_at).toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'});return{at:r.checked_at,date:j.split(' ')[0],time:j.split(' ')[1].slice(0,5),staff:r.staff,total:null,diff:r.diff}});const all=[...rows1,...rows2].sort((x,y)=>new Date(y.at)-new Date(x.at)).slice(0,40);const rows=all.map(r=>`<tr><td>${esc(r.date||'-')} ${esc(r.time||'')}</td><td>${esc(r.staff||'-')}</td><td>${r.total==null?'—':yen(r.total)}</td><td class="${Number(r.diff)===0?'good':Number(r.diff)>0?'good':'bad'}">${r.diff==null?'—':(Number(r.diff)>0?'+':'')+yen(r.diff)}</td></tr>`).join('');el.innerHTML=`<div class="section"><h2>最新40件の現金確認履歴</h2><div class="table-wrap"><table class="table"><thead><tr><th>日時</th><th>担当</th><th>現金合計</th><th>差額</th></tr></thead><tbody>${rows||'<tr><td colspan="4">履歴なし</td></tr>'}</tbody></table></div></div>`;
-}
-
-loadToday();
+  const guideToggle = document.getElementById('guideToggle');
+  const systemGuide = document.getElementById('systemGuide');
+  const guideMark = document.getElementById('guideMark');
+  guideToggle.addEventListener('click', () => {
+    const open = systemGuide.classList.toggle('open');
+    guideToggle.setAttribute('aria-expanded', String(open));
+    systemGuide.setAttribute('aria-hidden', String(!open));
+    guideMark.textContent = open ? '－' : '＋';
+  });
 </script>
 </body>
 </html>
